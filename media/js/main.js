@@ -3,21 +3,6 @@
 (function () {
     const vscode = acquireVsCodeApi();
 
-    const hintElement = /** @type {HTMLElement | null} */ (document.getElementById('editor-hint'));
-
-    window.addEventListener('message', event => {
-        const message = event.data;
-        if (!message || message.command !== 'editorState') {
-            return;
-        }
-
-        updateEditorState(message);
-    });
-
-    function init() {
-        vscode.postMessage({ type: 'showPanel' });
-    }
-
     // DuckyScript 3.0 Payloads
     const FunctionList = {
         'PAYLOAD_INTRO_3_0': function () { vscode.postMessage({ type: 'PAYLOAD_INTRO_3_0' }); },
@@ -49,6 +34,4 @@
             }
         }, false);
     });
-
-    init();
 }());

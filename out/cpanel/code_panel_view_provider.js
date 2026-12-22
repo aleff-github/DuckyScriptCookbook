@@ -23,8 +23,9 @@ class CodePanelViewProvider {
             // select text
             const active = vscode.window.activeTextEditor;
             if (!active) {
+                vscode.window.showWarningMessage('Open a file in the editor to insert a recipe.');
                 return;
-            } // null check
+            }
             const selection = active.selection;
             if (!selection) {
                 return;
@@ -141,14 +142,7 @@ class CodePanelViewProvider {
                         editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.OPEN_SHELL)));
                     });
                     break;
-                // showPanel
-                case 'showPanel':
-                    this.showPanel(webviewView.webview);
-                    break;
             }
-        });
-        vscode.window.onDidChangeActiveTextEditor(() => {
-            this.showPanel(webviewView.webview);
         });
     }
     _getHtmlForWebview(webview) {
@@ -174,26 +168,6 @@ class CodePanelViewProvider {
 				<script nonce="${nonce}" src="${scriptMainUri}"></script>
 			</body>
 			</html>`;
-    }
-    showPanel(webview) {
-        const active = vscode.window.activeTextEditor;
-        if (!active) {
-            webview.postMessage({
-                command: 'editorState',
-                fileType: null,
-                languageId: null,
-                isDuckyScript: false,
-            });
-            return;
-        }
-        const fileName = active.document.fileName;
-        const fileType = fileName.includes('.') ? fileName.split('.').pop() ?? null : null;
-        webview.postMessage({
-            command: 'editorState',
-            fileType,
-            languageId: active.document.languageId,
-            isDuckyScript: active.document.languageId === 'duckyscript',
-        });
     }
 }
 exports.CodePanelViewProvider = CodePanelViewProvider;

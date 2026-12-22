@@ -213,10 +213,9 @@ export function activate(context: vscode.ExtensionContext) {
 	const provider = new CodePanelViewProvider(context);
 	context.subscriptions.push(
 		vscode.window.registerWebviewViewProvider(CodePanelViewProvider.viewType, provider));
-	vscode.commands.registerCommand('duckyscript.Cookbook', () => {
-		context.subscriptions.push(
-			vscode.window.registerWebviewViewProvider(CodePanelViewProvider.viewType, provider));
-	});
+	context.subscriptions.push(
+		vscode.commands.registerCommand('duckyscript.Cookbook', () =>
+			vscode.commands.executeCommand(`${CodePanelViewProvider.viewType}.focus`)));
 
 	// Completion provider
     const providerDisposable = vscode.languages.registerCompletionItemProvider(

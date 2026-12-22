@@ -1,6 +1,7 @@
 
 REM Send to Dropbox function
-STRING curl -X POST https://content.dropboxapi.com/2/files/upload --header "Authorization: Bearer 
+STRING curl -X POST https://content.dropboxapi.com/2/files/upload --header "Authorization: Bearer
+SPACE
 
 REM REPLACE #ACCESS_TOKEN with your personal Dropbox Access Token
 STRING #ACCESS_TOKEN

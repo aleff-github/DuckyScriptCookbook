@@ -21,6 +21,11 @@
 - `IF` completion now includes `END_IF`, and `ATTACKMODE` is no longer listed with an empty name.
 - `PAUSE`, `BREAK`, `MENU` and `APP` are completed as separate keys.
 - Completing an internal variable no longer duplicates the leading `$`.
+- The "DuckyScript Cookbook" command opens the panel instead of registering it again.
+- Clicking a recipe without an open editor shows a message.
+- Remove a script error raised by the panel whenever the active editor changed.
+- The recipe and snippet that save files to the Rubber Ducky storage now pass the drive as the destination.
+- The DuckyScript 1.0 Dropbox recipe keeps the space before the access token.
 - Highlight `ENABLE_BUTTON` and `DISABLE_BUTTON`.
 - The `RANDOM_CHAR` documentation example now stops after 42 characters.
 

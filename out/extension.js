@@ -174,9 +174,7 @@ function activate(context) {
     //Cookbook
     const provider = new code_panel_view_provider_1.CodePanelViewProvider(context);
     context.subscriptions.push(vscode.window.registerWebviewViewProvider(code_panel_view_provider_1.CodePanelViewProvider.viewType, provider));
-    vscode.commands.registerCommand('duckyscript.Cookbook', () => {
-        context.subscriptions.push(vscode.window.registerWebviewViewProvider(code_panel_view_provider_1.CodePanelViewProvider.viewType, provider));
-    });
+    context.subscriptions.push(vscode.commands.registerCommand('duckyscript.Cookbook', () => vscode.commands.executeCommand(`${code_panel_view_provider_1.CodePanelViewProvider.viewType}.focus`)));
     // Completion provider
     const providerDisposable = vscode.languages.registerCompletionItemProvider({ language: 'duckyscript' }, new MyLanguageCompletionItemProvider(), '$');
     context.subscriptions.push(providerDisposable, vscode.languages.registerHoverProvider({ language: 'duckyscript' }, new CommandHoverProvider()));
