@@ -19,9 +19,9 @@ In addition to the basic modifier key combinations, such as \`CTRL c\`, modifier
 
 \`COMMAND CTRL SHIFT\`
 
-\`COMMAND OPTION\`
+\`COMMAND ALT\`
 
-\`COMMAND OPTION SHIFT\`
+\`COMMAND ALT SHIFT\`
 
 \`CONTROL ALT DELETE\`
 
@@ -76,29 +76,33 @@ In addition to the basic modifier key combinations, such as \`CTRL c\`, modifier
 `),
         text: "COMMAND CTRL SHIFT"
     }, {
-        label: "COMBO.COMMAND-OPTION",
-        detail: "COMMAND OPTION modifier key combo",
+        label: "COMBO.COMMAND-ALT",
+        detail: "COMMAND ALT modifier key combo",
         doc: new vscode.MarkdownString(`
-# COMMAND OPTION
+# COMMAND ALT
 
 In addition to the basic modifier key combinations, such as \`CTRL c\`, modifiers and keys may be combined arbitrarily.
 
-\`COMMAND OPTION\`
+\`COMMAND ALT\`
+
+On macOS, \`ALT\` is the Option key.
 
 `),
-        text: "COMMAND OPTION"
+        text: "COMMAND ALT"
     }, {
-        label: "COMBO.COMMAND-OPTION-SHIFT",
-        detail: "COMMAND OPTION SHIFT modifier key combo",
+        label: "COMBO.COMMAND-ALT-SHIFT",
+        detail: "COMMAND ALT SHIFT modifier key combo",
         doc: new vscode.MarkdownString(`
-# COMMAND OPTION SHIFT
+# COMMAND ALT SHIFT
 
 In addition to the basic modifier key combinations, such as \`CTRL c\`, modifiers and keys may be combined arbitrarily.
 
-\`COMMAND OPTION SHIFT\`
+\`COMMAND ALT SHIFT\`
+
+On macOS, \`ALT\` is the Option key.
 
 `),
-        text: "COMMAND OPTION SHIFT"
+        text: "COMMAND ALT SHIFT"
     }, {
         label: "COMBO.CONTROL-ALT-DELETE",
         detail: "CONTROL ALT DELETE modifier key combo",

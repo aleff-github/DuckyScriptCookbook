@@ -27,7 +27,9 @@
 - The "DuckyScript Cookbook" command opens the panel instead of registering it again.
 - Clicking a recipe without an open editor shows a message.
 - Remove a script error raised by the panel whenever the active editor changed.
-- The recipe and snippet that save files to the Rubber Ducky storage now pass the drive as the destination.
+- The recipe and snippet that save files to the Rubber Ducky storage now compile and pass the drive as the destination. `#SINGLE_PATH` takes a quoted path or the default PowerShell variable.
+- `SCROLLLOCK` and `COMMAND ALT` replace `SCROLLOCK` and `COMMAND OPTION`, which PayloadStudio rejects.
+- DuckyScript files indent with spaces by default, because PayloadStudio rejects tabs inside `STRINGLN` blocks.
 - The DuckyScript 1.0 Dropbox recipe keeps the space before the access token.
 - Highlight `ENABLE_BUTTON` and `DISABLE_BUTTON`.
 - The `RANDOM_CHAR` documentation example now stops after 42 characters.

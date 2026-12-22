@@ -21,11 +21,9 @@ EXTENSION SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS
             Set #DRIVER_LABEL variable with the correct Label of your USB Rubber Ducky considering that the default value is 'DUCK'.
 
             Set #FLAG_SINGLE_FILE with TRUE if you want to save just one file.
-            In this case you will need to specify the file path within the #SINGLE_PATH variable OR, in case the exact path to the file you can only acquire it at runtime and so via the powershell, use in the powershell the $fileToSavePath variable to capture this path.
-                i.e. in DuckyScript EXTENSION
-                    DEFINE #SINGLE_PATH C:\Users\Aleff\Downloads\photo.png
-                i.e. in PowerShell before extension
-                    $fileToSavePath = "C:\Users\Aleff\Downloads\photo.png"
+            In this case set #SINGLE_PATH to the file path between double quotes, i.e. "C:\Users\Aleff\Downloads\photo.png"
+            If you can only acquire the path at runtime, leave #SINGLE_PATH as it is and set the variable in the PowerShell before the extension, i.e.
+                $fileToSavePath = "C:\Users\Aleff\Downloads\photo.png"
 
             Set #FLAG_SINGLE_FILE FALSE if you want to send multiple files.
             In this case in the PowerShell you will have to create the variable $fileToSavePaths, which is an array of strings that should contain the list of paths related to the files you want to save.
@@ -46,15 +44,11 @@ EXTENSION SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS
     REM Settings
     DEFINE #DRIVER_LABEL DUCK
     DEFINE #FLAG_SINGLE_FILE FALSE
-    DEFINE #SINGLE_PATH 0
+    DEFINE #SINGLE_PATH $fileToSavePath
 
     REM Extension Code
     FUNCTION SAVE_SINGLE_FILE()
-        IF ( #SINGLE_PATH != 0 ) THEN
-            STRINGLN mv #SINGLE_PATH ${m}:\
-        ELSE IF ( #SINGLE_PATH == 0 ) THEN
-            STRINGLN mv ${fileToSavePath} ${m}:\
-        END_IF
+        STRINGLN mv #SINGLE_PATH ${m}:\
     END_FUNCTION
 
     FUNCTION SAVE_MULTIPLE_FILES()
