@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 - Cookbook panel: search, collapsible categories, descriptions, target labels, code preview and copy.
 - Recipe values such as names, tokens and paths can be filled in with `Tab` after inserting.

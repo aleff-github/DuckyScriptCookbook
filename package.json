@@ -2,7 +2,7 @@
   "name": "duckyscriptcookbook",
   "displayName": "DuckyScript Cookbook",
   "description": "DuckyScript support for VS Code and VSCodium with syntax highlighting, snippets, inline command help, optional themes, and a cookbook panel for payload workflows.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "Aleff",
   "license": "GPL-3.0-only",
   "engines": {
