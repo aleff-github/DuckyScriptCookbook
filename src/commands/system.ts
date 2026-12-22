@@ -16,11 +16,11 @@ System keys are primarily used by the operating system for special functions and
 
 \`ESCAPE\`
 
-\`PAUSE BREAK\`
+\`PAUSE\` \`BREAK\`
 
 \`PRINTSCREEN\`
 
-\`MENU APP\`
+\`MENU\` \`APP\`
 
 \`F1\` \`F2\` \`F3\` \`F4\` \`F5\` \`F6\` \`F7\` \`F8\` \`F9\` \`F0\` \`F11\` \`F12\`
 
@@ -54,14 +54,15 @@ System keys are primarily used by the operating system for special functions and
     label: "SYSTEM.PAUSE-BREAK",
     detail: "PAUSE BREAK system key",
     doc: new vscode.MarkdownString(`
-# PAUSE BREAK
+# PAUSE and BREAK
 
 System keys are primarily used by the operating system for special functions and may be used to interact with both text areas and navigating the user interface.
 
-\`PAUSE BREAK\`
+\`PAUSE\` \`BREAK\`
 
 `),
-    text: "PAUSE BREAK"
+    text: "PAUSE",
+    related: ["BREAK"]
 },{
     label: "SYSTEM.PRINTSCREEN",
     detail: "PRINTSCREEN system key",
@@ -78,14 +79,15 @@ System keys are primarily used by the operating system for special functions and
     label: "SYSTEM.MENU-APP",
     detail: "MENU APP system key",
     doc: new vscode.MarkdownString(`
-# MENU APP
+# MENU and APP
 
 System keys are primarily used by the operating system for special functions and may be used to interact with both text areas and navigating the user interface.
 
-\`MENU APP\`
+\`MENU\` \`APP\`
 
 `),
-    text: "MENU APP"
+    text: "MENU",
+    related: ["APP"]
 },{
     label: "SYSTEM.F1",
     detail: "F1 system key",

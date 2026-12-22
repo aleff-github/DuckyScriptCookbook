@@ -14,6 +14,7 @@ With DuckyScript Cookbook you get:
 
 - syntax highlighting for DuckyScript
 - autocomplete with inline command help
+- command documentation on hover
 - snippets for common structures and commands
 - a cookbook side panel with ready-to-insert payload recipes
 - optional bundled light and dark themes
@@ -52,11 +53,13 @@ This setting adds **syntax highlighting only**; it does not add command executio
 
 Start writing and trigger suggestions with `Ctrl+Space`.
 
-Commands, functions, and structures come with short inline explanations so you can stay in the editor instead of jumping back and forth between docs and notes.
+Hover a command to read its documentation. Commands, functions, and structures come with short inline explanations so you can stay in the editor instead of jumping back and forth between docs and notes.
 
 ### A cookbook panel for quick payload building
 
 Open the **DuckyScript Cookbook** view from the activity bar and insert recipe templates with a click.
+
+Search the recipes, switch between DuckyScript 3.0 and 1.0, and select a recipe to preview its code. After inserting it, press `Tab` to move between the values to fill in.
 
 It is especially handy when you want to:
 
@@ -74,7 +77,7 @@ Loops, conditions, common commands, and reusable structures are quicker to drop 
 2. Start typing DuckyScript.
 3. Press `Ctrl+Space` to explore commands and inline help.
 4. Open the **DuckyScript Cookbook** panel from the activity bar.
-5. Click a recipe to insert it into the active editor.
+5. Press **+** next to a recipe to insert it into the active editor.
 
 ## Great for
 

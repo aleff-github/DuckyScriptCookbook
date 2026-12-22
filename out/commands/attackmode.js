@@ -4,7 +4,7 @@ exports.ATTACKMODE_COMMANDS = void 0;
 const vscode = require("vscode");
 exports.ATTACKMODE_COMMANDS = [
     {
-        label: "",
+        label: "ATTACKMODE",
         detail: "List of all attack mode commands",
         doc: new vscode.MarkdownString(`
 # ATTACKMODE
@@ -51,7 +51,9 @@ REM  - Serial: 1337
 \`\`\`
 
 `),
-        text: "ATTACKMODE "
+        text: "ATTACKMODE",
+        snippet: "ATTACKMODE ${1|HID,STORAGE,HID STORAGE,OFF|}",
+        related: ["HID", "STORAGE", "OFF"]
     }, {
         label: "ATTACKMODE.SAVE_ATTACKMODE",
         detail: "",

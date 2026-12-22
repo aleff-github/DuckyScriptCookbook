@@ -15,7 +15,7 @@ Lock keys toggle the lock state (on or off) and typically change the interpretat
 
 \`NUMLOCK\`
 
-\`SCROLLOCK\`
+\`SCROLLLOCK\`
 
 
 `),
@@ -45,17 +45,17 @@ Lock keys toggle the lock state (on or off) and typically change the interpretat
 `),
         text: "NUMLOCK"
     }, {
-        label: "LOCK.SCROLLOCK",
-        detail: "SCROLLOCK key",
+        label: "LOCK.SCROLLLOCK",
+        detail: "SCROLLLOCK key",
         doc: new vscode.MarkdownString(`
-# SCROLLOCK
+# SCROLLLOCK
 
 Lock keys toggle the lock state (on or off) and typically change the interpretation of subsequent keypresses. For example, caps lock generally makes all subsequent letter keys appear in uppercase.
 
-\`SCROLLOCK\`\`\`
+\`SCROLLLOCK\`
 
 `),
-        text: "SCROLLOCK"
+        text: "SCROLLLOCK"
     }, {
         label: "LOCK.WAIT-FOR-COMMANDS",
         detail: "",

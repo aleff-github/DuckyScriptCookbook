@@ -1,54 +1,138 @@
 //@ts-check
 
 (function () {
+    // @ts-ignore
     const vscode = acquireVsCodeApi();
 
-    const hintElement = /** @type {HTMLElement | null} */ (document.getElementById('editor-hint'));
+    const search = /** @type {HTMLInputElement} */ (document.getElementById('search'));
+    const list = /** @type {HTMLElement} */ (document.getElementById('recipes'));
+    const empty = /** @type {HTMLElement} */ (document.getElementById('empty'));
+    const versionButtons = /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll('[data-version]'));
 
-    window.addEventListener('message', event => {
-        const message = event.data;
-        if (!message || message.command !== 'editorState') {
-            return;
-        }
+    /** @type {{ version: string, query: string, open: string | null, collapsed: string[] }} */
+    const state = Object.assign({ version: '3.0', query: '', open: null, collapsed: [] }, vscode.getState());
 
-        updateEditorState(message);
-    });
+    /** @type {{ id: string, title: string, description: string, category: string, targets: string[], code: Record<string, string> }[]} */
+    let recipes = [];
 
-    function init() {
-        vscode.postMessage({ type: 'showPanel' });
+    /**
+     * @param {string} tag
+     * @param {string} [className]
+     * @param {string} [text]
+     */
+    function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) { node.className = className; }
+        if (text) { node.textContent = text; }
+        return node;
     }
 
-    // DuckyScript 3.0 Payloads
-    const FunctionList = {
-        'PAYLOAD_INTRO_3_0': function () { vscode.postMessage({ type: 'PAYLOAD_INTRO_3_0' }); },
-        'DETECT_READY_3_0': function () { vscode.postMessage({ type: 'DETECT_READY_3_0' }); },
-        'PASSIVE_WINDOWS_DETECT_3_0': function () { vscode.postMessage({ type: 'PASSIVE_WINDOWS_DETECT_3_0' }); },
-        'ERASE_TRACES_POWERSHELL_3_0': function () { vscode.postMessage({ type: 'ERASE_TRACES_POWERSHELL_3_0' }); },
-        'ERASE_TRACES_SHELL_3_0': function () { vscode.postMessage({ type: 'ERASE_TRACES_SHELL_3_0' }); },
-        'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_3_0': function () { vscode.postMessage({ type: 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_3_0' }); },
-        'OPEN_POWERSHELL_3_0': function () { vscode.postMessage({ type: 'OPEN_POWERSHELL_3_0' }); },
-        'SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS_3_0': function () { vscode.postMessage({ type: 'SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS_3_0' }); },
-        'GENERALIZED_WINDOWS_USER_PATH_3_0': function () { vscode.postMessage({ type: 'GENERALIZED_WINDOWS_USER_PATH_3_0' }); },
-        'NETWORK_EXFILTRATION_3_0': function () { vscode.postMessage({ type: 'NETWORK_EXFILTRATION_3_0' }); },
-        'PHYSICAL_EXFILTRATION_3_0': function () { vscode.postMessage({ type: 'PHYSICAL_EXFILTRATION_3_0' }); },
-        'PAYLOAD_INTRO_1_0': function () { vscode.postMessage({ type: 'PAYLOAD_INTRO_1_0' }); },
-        'ERASE_TRACES_POWERSHELL_1_0': function () { vscode.postMessage({ type: 'ERASE_TRACES_POWERSHELL_1_0' }); },
-        'ERASE_TRACES_SHELL_1_0': function () { vscode.postMessage({ type: 'ERASE_TRACES_SHELL_1_0' }); },
-        'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_1_0': function () { vscode.postMessage({ type: 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_1_0' }); },
-        'OPEN_POWERSHELL_1_0': function () { vscode.postMessage({ type: 'OPEN_POWERSHELL_1_0' }); },
-        'GENERALIZED_WINDOWS_USER_PATH_1_0': function () { vscode.postMessage({ type: 'GENERALIZED_WINDOWS_USER_PATH_1_0' }); },
-        'OPEN_SHELL': function () { vscode.postMessage({ type: 'OPEN_SHELL' }); },
-    };
+    /**
+     * @param {string} text
+     * @param {string} label
+     * @param {string} className
+     * @param {() => void} onClick
+     */
+    function button(text, label, className, onClick) {
+        const node = /** @type {HTMLButtonElement} */ (element('button', className, text));
+        node.type = 'button';
+        node.title = label;
+        node.setAttribute('aria-label', label);
+        node.addEventListener('click', onClick);
+        return node;
+    }
 
-    document.querySelectorAll('.recipe-action').forEach(btn => {
-        btn.addEventListener('click', event => {
-            event.preventDefault();
-            const action = btn.getAttribute('data-act');
-            if (action && typeof FunctionList[action] === 'function') {
-                FunctionList[action]();
-            }
-        }, false);
+    function update() {
+        vscode.setState(state);
+        render();
+    }
+
+    /** @param {typeof recipes[number]} recipe */
+    function renderRecipe(recipe) {
+        const isOpen = state.open === recipe.id;
+        /** @param {string} type */
+        const send = type => vscode.postMessage({ type, id: recipe.id, version: state.version });
+
+        const item = element('li', isOpen ? 'recipe open' : 'recipe');
+        const row = element('div', 'row');
+        const toggle = button('', `Preview ${recipe.title}`, 'toggle', () => {
+            state.open = isOpen ? null : recipe.id;
+            update();
+            /** @type {HTMLElement | null} */ (list.querySelector(`[data-id="${recipe.id}"]`))?.focus();
+        });
+        toggle.dataset.id = recipe.id;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+
+        const heading = element('span', 'heading');
+        heading.append(element('span', 'title', recipe.title));
+        recipe.targets.filter(target => target !== 'Any').forEach(target => heading.append(element('span', 'tag', target)));
+        toggle.append(heading, element('span', 'description', recipe.description));
+        row.append(toggle, button('+', `Insert ${recipe.title}`, 'insert', () => send('insert')));
+        item.append(row);
+
+        if (isOpen) {
+            const preview = element('div', 'preview');
+            const code = element('pre', '', recipe.code[state.version]);
+            code.tabIndex = 0;
+            const actions = element('div', 'actions');
+            actions.append(
+                button('Insert', `Insert ${recipe.title}`, 'primary', () => send('insert')),
+                button('Copy', `Copy ${recipe.title}`, 'secondary', () => send('copy'))
+            );
+            preview.append(code, actions);
+            item.append(preview);
+        }
+        return item;
+    }
+
+    function render() {
+        versionButtons.forEach(node => node.setAttribute('aria-pressed', String(node.dataset.version === state.version)));
+
+        const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+        const visible = recipes.filter(recipe => {
+            const text = [recipe.title, recipe.description, recipe.category, ...recipe.targets].join(' ').toLowerCase();
+            return state.version in recipe.code && words.every(word => text.includes(word));
+        });
+
+        list.replaceChildren(...[...new Set(visible.map(recipe => recipe.category))].map(category => {
+            const group = /** @type {HTMLDetailsElement} */ (element('details'));
+            // A search always shows its results.
+            group.open = words.length > 0 || !state.collapsed.includes(category);
+            const summary = element('summary', '', category);
+            summary.addEventListener('click', event => {
+                event.preventDefault();
+                if (words.length > 0) { return; }
+                group.open = !group.open;
+                state.collapsed = state.collapsed.filter(name => name !== category);
+                if (!group.open) { state.collapsed.push(category); }
+                vscode.setState(state);
+            });
+            const items = element('ul');
+            items.append(...visible.filter(recipe => recipe.category === category).map(renderRecipe));
+            group.append(summary, items);
+            return group;
+        }));
+
+        empty.hidden = recipes.length === 0 || visible.length > 0;
+        empty.textContent = `No DuckyScript ${state.version} recipe matches “${state.query}”.`;
+    }
+
+    search.value = state.query;
+    search.addEventListener('input', () => {
+        state.query = search.value;
+        update();
+    });
+    versionButtons.forEach(node => node.addEventListener('click', () => {
+        state.version = node.dataset.version ?? '3.0';
+        update();
+    }));
+    window.addEventListener('message', event => {
+        if (event.data?.type === 'recipes') {
+            recipes = event.data.recipes;
+            render();
+        }
     });
 
-    init();
+    render();
+    vscode.postMessage({ type: 'ready' });
 }());

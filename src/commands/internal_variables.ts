@@ -35,7 +35,7 @@ export const INTERNAL_VARIABLES_COMMANDS: CommandInfo[] = [
 
 \`$_LED_SHOW_NUM\` - *Default set \`FALSE\`. May be retrieved or set. When \`TRUE\` will bind the RED LED state to the \`NUMLOCK\` state.*
 
-\`$_LED_SHOW_SCROLL\` - *Default set \`FALSE\`. May be retrieved or set. When \`TRUE\` will bind the GREEN LED state to the \`SCROLLOCK\` state.*
+\`$_LED_SHOW_SCROLL\` - *Default set \`FALSE\`. May be retrieved or set. When \`TRUE\` will bind the GREEN LED state to the \`SCROLLLOCK\` state.*
 
 ## ATTACKMODE
 
@@ -489,6 +489,7 @@ Used by OS_DETECT EXTENSION to detect device enumeration count.
 Used by OS_DETECT EXTENSION to return value of fingerprinted operating system. May return WINDOWS, MACOS, LINUX, CHROMEOS, ANDROID, IOS. These names are reserved and should not be used in user variables.
 
 `),
-  text: "$_OS"
+  text: "$_OS",
+    related: ["MACOS", "LINUX", "CHROMEOS", "ANDROID", "IOS"]
 }
 ];

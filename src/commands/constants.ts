@@ -21,6 +21,7 @@ STRING https://#MYURL
 \`\`\`
 
 `),
-    text: "DEFINE"
+    text: "DEFINE",
+    snippet: "DEFINE #${1:NAME} ${2:value}"
 } 
 ];
