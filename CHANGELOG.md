@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Cookbook panel: search, collapsible categories, descriptions, target labels, code preview and copy.
+- Recipe values such as names, tokens and paths can be filled in with `Tab` after inserting.
 - Configurable syntax highlighting for firmware-specific DuckyScript commands through `duckyscript.customCommands` in VS Code/VSCodium settings.
 - Setup instructions and a `settings.json` example for custom command highlighting.
 - Command documentation on hover.
@@ -10,6 +12,7 @@
 - Autocomplete and documentation for USB Army Knife commands, plus highlighting for the missing ones.
 
 ### Changed
+- Redesigned the cookbook panel as a compact list with a DuckyScript 3.0 / 1.0 switch.
 - Autocomplete lists plain command names (`LED_R` instead of `LED.LED_R`) and inserts snippets with placeholders.
 - Autocomplete no longer appears inside comments and typed text, and no longer lists entries that insert nothing.
 - Removed unused fonts, libraries and images from the published package.

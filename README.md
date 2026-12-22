@@ -59,6 +59,8 @@ Hover a command to read its documentation. Commands, functions, and structures c
 
 Open the **DuckyScript Cookbook** view from the activity bar and insert recipe templates with a click.
 
+Search the recipes, switch between DuckyScript 3.0 and 1.0, and select a recipe to preview its code. After inserting it, press `Tab` to move between the values to fill in.
+
 It is especially handy when you want to:
 
 - start from a working payload skeleton
@@ -75,7 +77,7 @@ Loops, conditions, common commands, and reusable structures are quicker to drop 
 2. Start typing DuckyScript.
 3. Press `Ctrl+Space` to explore commands and inline help.
 4. Open the **DuckyScript Cookbook** panel from the activity bar.
-5. Click a recipe to insert it into the active editor.
+5. Press **+** next to a recipe to insert it into the active editor.
 
 ## Great for
 

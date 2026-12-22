@@ -1,259 +1,82 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CodePanelViewProvider = void 0;
+const fs = require("fs");
 const vscode = require("vscode");
-const consts_1 = require("../utils/consts");
-const cpanel = require("./run");
+const recipes_1 = require("./recipes");
 class CodePanelViewProvider {
     constructor(_extension) {
         this._extension = _extension;
     }
-    resolveWebviewView(webviewView, context, _token) {
-        webviewView.webview.options = {
-            // Allow scripts in the webview
+    resolveWebviewView(webviewView) {
+        const { webview } = webviewView;
+        webview.options = {
             enableScripts: true,
-            enableForms: true,
-            enableCommandUris: true,
-            localResourceRoots: [
-                this._extension.extensionUri
-            ]
+            localResourceRoots: [vscode.Uri.joinPath(this._extension.extensionUri, 'media')]
         };
-        webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
-        webviewView.webview.onDidReceiveMessage(data => {
-            // select text
-            const active = vscode.window.activeTextEditor;
-            if (!active) {
-                vscode.window.showWarningMessage('Open a file in the editor to insert a recipe.');
-                return;
-            }
-            const selection = active.selection;
-            if (!selection) {
-                return;
-            } // null check
-            switch (data.type) {
-                // DuckyScript 3.0 Payloads
-                case 'PAYLOAD_INTRO_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.PAYLOAD_INTRO_3_0)));
-                    });
-                    break;
-                case 'DETECT_READY_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.DETECT_READY_3_0)));
-                    });
-                    break;
-                case 'PASSIVE_WINDOWS_DETECT_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.PASSIVE_WINDOWS_DETECT_3_0)));
-                    });
-                    break;
-                case 'ERASE_TRACES_SHELL_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.ERASE_TRACES_SHELL_3_0)));
-                    });
-                    break;
-                case 'ERASE_TRACES_POWERSHELL_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.ERASE_TRACES_POWERSHELL_3_0)));
-                    });
-                    break;
-                case 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_3_0)));
-                    });
-                    break;
-                case 'OPEN_POWERSHELL_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.OPEN_POWERSHELL_3_0)));
-                    });
-                    break;
-                case 'SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS_3_0)));
-                    });
-                    break;
-                case 'GENERALIZED_WINDOWS_USER_PATH_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.GENERALIZED_WINDOWS_USER_PATH_3_0)));
-                    });
-                    break;
-                case 'PHYSICAL_EXFILTRATION_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.PHYSICAL_EXFILTRATION_3_0)));
-                    });
-                    break;
-                case 'NETWORK_EXFILTRATION_3_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.NETWORK_EXFILTRATION_3_0)));
-                    });
-                    break;
-                // DuckyScript 1.0 Payloads
-                case 'PAYLOAD_INTRO_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.PAYLOAD_INTRO_1_0)));
-                    });
-                    break;
-                case 'ERASE_TRACES_POWERSHELL_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.ERASE_TRACES_POWERSHELL_1_0)));
-                    });
-                    break;
-                case 'ERASE_TRACES_SHELL_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.ERASE_TRACES_SHELL_1_0)));
-                    });
-                    break;
-                case 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_1_0)));
-                    });
-                    break;
-                case 'OPEN_POWERSHELL_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.OPEN_POWERSHELL_1_0)));
-                    });
-                    break;
-                case 'GENERALIZED_WINDOWS_USER_PATH_1_0':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.GENERALIZED_WINDOWS_USER_PATH_1_0)));
-                    });
-                    break;
-                // Both
-                case 'OPEN_SHELL':
-                    active.edit(editBuilder => {
-                        const code = new cpanel.Code(this._extension.extensionUri);
-                        editBuilder.replace(selection, code.duckyscript(this._extension.asAbsolutePath(consts_1.PATH_TO_COOKBOOK.OPEN_SHELL)));
-                    });
-                    break;
-            }
-        });
+        webview.onDidReceiveMessage((message) => this.handleMessage(webview, message));
+        webview.html = this.getHtml(webview);
     }
-    _getHtmlForWebview(webview) {
-        const resetUri = webview.asWebviewUri(vscode.Uri.joinPath(this._extension.extensionUri, 'media', 'css', 'reset.css'));
-        const vscodeCssUri = webview.asWebviewUri(vscode.Uri.joinPath(this._extension.extensionUri, 'media', 'css', 'vscode.css'));
-        const styleMainUri = webview.asWebviewUri(vscode.Uri.joinPath(this._extension.extensionUri, 'media', 'css', 'main.css'));
-        const scriptMainUri = webview.asWebviewUri(vscode.Uri.joinPath(this._extension.extensionUri, 'media', 'js', 'main.js'));
-        const nonce = getNonce();
-        const cpBody = getCodePanelBody();
+    async handleMessage(webview, message) {
+        if (message.type === 'ready') {
+            await webview.postMessage({ type: 'recipes', recipes: this.getRecipes() });
+            return;
+        }
+        const source = recipes_1.RECIPES.find(recipe => recipe.id === message.id)?.versions[message.version];
+        if (!source) {
+            return;
+        }
+        const code = this.readCode(source.file);
+        if (message.type === 'copy') {
+            await vscode.env.clipboard.writeText(code);
+            vscode.window.setStatusBarMessage('Recipe copied', 2000);
+            return;
+        }
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            vscode.window.showWarningMessage('Open a file in the editor to insert a recipe.');
+            return;
+        }
+        // Focus the editor first, so that Tab moves between the fields of the recipe.
+        const focused = await vscode.window.showTextDocument(editor.document, editor.viewColumn);
+        await focused.insertSnippet(new vscode.SnippetString((0, recipes_1.toSnippet)(code, source.fields)), focused.selection);
+    }
+    readCode(file) {
+        const path = this._extension.asAbsolutePath(`assets/code/${file}.txt`);
+        return `${fs.readFileSync(path, 'utf-8').replace(/\r\n/g, '\n').trim()}\n`;
+    }
+    getRecipes() {
+        return recipes_1.RECIPES.map(({ versions, ...recipe }) => ({
+            ...recipe,
+            code: Object.fromEntries(Object.entries(versions).map(([version, source]) => [version, this.readCode(source.file)]))
+        }));
+    }
+    getHtml(webview) {
+        const media = (...path) => webview.asWebviewUri(vscode.Uri.joinPath(this._extension.extensionUri, 'media', ...path));
         return `<!DOCTYPE html>
 			<html lang="en">
 			<head>
 				<meta charset="UTF-8">
-				<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' data: ${webview.cspSource}; font-src 'self' data: ${webview.cspSource}; img-src 'self' data: ${webview.cspSource}; script-src 'nonce-${nonce}';">
+				<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src ${webview.cspSource};">
 				<meta name="viewport" content="width=device-width, initial-scale=1.0">
-				<link href="${resetUri}" rel="stylesheet">
-				<link href="${vscodeCssUri}" rel="stylesheet">
-				<link href="${styleMainUri}" rel="stylesheet">
+				<link href="${media('css', 'main.css')}" rel="stylesheet">
 				<title>DuckyScript Cookbook</title>
 			</head>
-			<body class="cookbook-body" oncopy="return false;">
-				${cpBody}
-				<script nonce="${nonce}" src="${scriptMainUri}"></script>
+			<body>
+				<header class="toolbar">
+					<input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes">
+					<div class="versions" role="group" aria-label="DuckyScript version">
+						<button type="button" data-version="3.0">3.0</button>
+						<button type="button" data-version="1.0">1.0</button>
+					</div>
+				</header>
+				<main id="recipes"></main>
+				<p id="empty" role="status" hidden></p>
+				<script src="${media('js', 'main.js')}"></script>
 			</body>
 			</html>`;
     }
 }
 exports.CodePanelViewProvider = CodePanelViewProvider;
 CodePanelViewProvider.viewType = 'duckyscript.Cookbook';
-function getNonce() {
-    let text = '';
-    const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    for (let i = 0; i < 32; i++) {
-        text += possible.charAt(Math.floor(Math.random() * possible.length));
-    }
-    return text;
-}
-const recipeSections = [
-    {
-        title: 'DuckyScript 3.0',
-        badge: 'Modern payloads',
-        description: 'Ready-to-insert recipes for Rubber Ducky workflows based on DuckyScript 3.0.',
-        items: [
-            { action: 'PAYLOAD_INTRO_3_0', label: 'Payload Intro' },
-            { action: 'DETECT_READY_3_0', label: 'Detect Ready' },
-            { action: 'PASSIVE_WINDOWS_DETECT_3_0', label: 'Passive Windows Detect' },
-            { action: 'ERASE_TRACES_POWERSHELL_3_0', label: 'Erase Traces Powershell' },
-            { action: 'ERASE_TRACES_SHELL_3_0', label: 'Erase Traces Shell' },
-            { action: 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_3_0', label: 'Exfiltrate Files Using Dropbox - Windows' },
-            { action: 'OPEN_POWERSHELL_3_0', label: 'Open Powershell' },
-            { action: 'SAVE_FILES_IN_RUBBER_DUCKY_STORAGE_WINDOWS_3_0', label: 'Save Files In Rubber Ducky Storage - Windows' },
-            { action: 'GENERALIZED_WINDOWS_USER_PATH_3_0', label: 'Generalized Windows User Path' },
-            { action: 'NETWORK_EXFILTRATION_3_0', label: 'Network Exfiltration' },
-            { action: 'PHYSICAL_EXFILTRATION_3_0', label: 'Physical Exfiltration' },
-            { action: 'OPEN_SHELL', label: 'Open A Shell' },
-        ],
-    },
-    {
-        title: 'DuckyScript 1.0',
-        badge: 'Legacy payloads',
-        description: 'Classic payload templates kept available for backwards-compatible workflows.',
-        items: [
-            { action: 'PAYLOAD_INTRO_1_0', label: 'Payload Intro' },
-            { action: 'ERASE_TRACES_POWERSHELL_1_0', label: 'Erase Traces Powershell' },
-            { action: 'ERASE_TRACES_SHELL_1_0', label: 'Erase Traces Shell' },
-            { action: 'EXFILTRATE_FILES_USING_DROPBOX_WINDOWS_1_0', label: 'Exfiltrate Files Using Dropbox Windows' },
-            { action: 'OPEN_POWERSHELL_1_0', label: 'Open Powershell' },
-            { action: 'GENERALIZED_WINDOWS_USER_PATH_1_0', label: 'Generalized Windows User Path' },
-            { action: 'OPEN_SHELL', label: 'Open A Shell' },
-        ],
-    },
-];
-function getRecipeMarkup(items) {
-    return items.map(item => `
-		<li class="recipe-list-item">
-			<button class="recipe-action" type="button" data-act="${item.action}" title="Insert ${item.label}">
-				<span class="recipe-label">${item.label}</span>
-			</button>
-		</li>`).join('');
-}
-function getSectionMarkup(section) {
-    return `
-		<section class="cookbook-card" aria-label="${section.title}">
-			<div class="section-header">
-				<div>
-					<div class="section-badge">${section.badge}</div>
-					<h2>${section.title}</h2>
-					<p>${section.description}</p>
-				</div>
-			</div>
-			<ul class="recipe-list">
-				${getRecipeMarkup(section.items)}
-			</ul>
-		</section>`;
-}
-function getCodePanelBody() {
-    const sections = recipeSections.map(getSectionMarkup).join('');
-    const htmlBody = `
-		<main class="cookbook-shell">
-			<header class="hero-card">
-				<div class="hero-copy">
-					<div class="eyebrow">DuckyScript Cookbook</div>
-					<h1>List of Recurring Code</h1>
-					<p>Select text in the active editor and click a recipe to replace it with a ready-to-use payload template.</p>
-				</div>
-			</header>
-			<div class="section-grid">
-				${sections}
-			</div>
-		</main>
-	`;
-    return htmlBody;
-}
 //# sourceMappingURL=code_panel_view_provider.js.map

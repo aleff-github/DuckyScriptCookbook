@@ -31,8 +31,6 @@
   "files": [
     "out/**/*.js",
     "media/css/main.css",
-    "media/css/reset.css",
-    "media/css/vscode.css",
     "media/icon/**",
     "media/js/main.js",
     "assets/**",
