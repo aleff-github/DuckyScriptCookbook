@@ -55,7 +55,9 @@ DELAY 10000
 \`\`\`
 
 `),
-        text: "BUTTON_DEF\n\tREM Hello World!\nEND_BUTTON"
+        text: "BUTTON_DEF",
+        snippet: "BUTTON_DEF\n\t$0\nEND_BUTTON",
+        related: ["END_BUTTON"]
     }, {
         label: "BUTTON.DISABLE_BUTTON",
         detail: "Disable button",

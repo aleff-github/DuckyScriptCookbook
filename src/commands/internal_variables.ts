@@ -489,6 +489,7 @@ Used by OS_DETECT EXTENSION to detect device enumeration count.
 Used by OS_DETECT EXTENSION to return value of fingerprinted operating system. May return WINDOWS, MACOS, LINUX, CHROMEOS, ANDROID, IOS. These names are reserved and should not be used in user variables.
 
 `),
-  text: "$_OS"
+  text: "$_OS",
+    related: ["MACOS", "LINUX", "CHROMEOS", "ANDROID", "IOS"]
 }
 ];

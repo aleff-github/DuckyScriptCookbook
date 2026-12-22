@@ -42,12 +42,13 @@ REM 42 random characters
 VAR $COUNT = 42
 WHILE ($COUNT > 0)
     RANDOM_CHAR
-    $COUNT = ($COUNT + 1)
+    $COUNT = ($COUNT - 1)
 END_WHILE
 \`\`\`
 
 `),
-        text: ""
+        text: "",
+        related: ["RANDOM_LOWERCASE_LETTER", "RANDOM_UPPERCASE_LETTER", "RANDOM_LETTER", "RANDOM_NUMBER", "RANDOM_SPECIAL", "RANDOM_CHAR"]
     }, {
         label: "RANDOM-COMMANDS.INTEGERS",
         detail: "",
@@ -65,7 +66,7 @@ REM The variable $FOO will be between 42 and 1337
 \`\`\`
 
 `),
-        text: "$_RANDOM_INT"
+        text: ""
     }, {
         label: "RANDOM-COMMANDS.RANDOM-AND-ATTACKMODE",
         detail: "",
@@ -91,7 +92,42 @@ ATTACKMODE HID VID_RANDOM PID_RANDOM MAN_RANDOM PROD_RANDOM SERIAL_RANDOM
 **Use caution when using random \`VID\` and \`PID\` values as unexpected results are likely.**
 
 `),
-        text: ""
+        text: "",
+        related: ["VID_RANDOM", "PID_RANDOM", "MAN_RANDOM", "PROD_RANDOM", "SERIAL_RANDOM"]
+    }, {
+        label: "INJECT_VAR",
+        detail: "Inject a variable holding a scancode",
+        doc: new vscode.MarkdownString(`
+# INJECT_VAR
+
+Injects the key whose scancode is held by a variable. It does not convert an integer into its corresponding character: the \`TRANSLATE\` extension is required for that.
+
+\`\`\`
+VAR $MY_RAND_KEY = $_RANDOM_CHAR_KEYCODE
+INJECT_VAR $MY_RAND_KEY
+INJECT_VAR $MY_RAND_KEY
+\`\`\`
+
+`),
+        text: "INJECT_VAR",
+        snippet: "INJECT_VAR \\$${1:NAME}",
+        source: "https://docs.hak5.org/hak5-usb-rubber-ducky/advanced-features/randomization"
+    }, {
+        label: "EXFIL",
+        detail: "Save a variable to loot.bin",
+        doc: new vscode.MarkdownString(`
+# EXFIL
+
+Saves arbitrary variable data to the \`loot.bin\` file on the root of the MicroSD card.
+
+\`\`\`
+VAR $FOO = 1337
+EXFIL $FOO
+\`\`\`
+
+`),
+        text: "EXFIL",
+        snippet: "EXFIL \\$${1:NAME}"
     }
 ];
 //# sourceMappingURL=randomization.js.map

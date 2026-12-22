@@ -16,7 +16,8 @@ REM This is a comment
 \`\`\`
         
 `),
-            text: "REM Hello World!"
+            text: "REM",
+            snippet: "REM ${0:comment}"
     },
     {
         label: "REM_BLOCK",
@@ -37,7 +38,9 @@ END_REM
 \`\`\`
 
 `),
-        text: "REM_BLOCK\n\tHello World!\nEND_REM"
+        text: "REM_BLOCK",
+        snippet: "REM_BLOCK\n\t${0:comment}\nEND_REM",
+        related: ["END_REM"]
   },{
       label: "STRING",
       detail: "Writes a string",
@@ -51,7 +54,8 @@ STRING The quick brown fox jumps over the lazy dog
 \`\`\`
 
 `),
-        text: "STRING Hello World!"
+        text: "STRING",
+        snippet: "STRING ${0:text}"
   },{
       label: "STRINGLN",
       detail: "Writes a string then press enter",
@@ -67,7 +71,8 @@ STRINGLN   \___)  \___)  \___)    Ducky!    (___/  (___/  (___/
 \`\`\`
 
 `),
-        text: "STRINGLN Hello World!"
+        text: "STRINGLN",
+        snippet: "STRINGLN ${0:text}"
   },{
       label: "STRING BLOCK",
       detail: "A block of strings",
@@ -95,7 +100,9 @@ STRING c
 Or in this case: \`STRING abc\`
 
 `),
-      text: "STRING\n\tHello \n\tWorld!\nEND_STRING"
+      text: "STRING BLOCK",
+      snippet: "STRING\n\t${0:text}\nEND_STRING",
+      related: ["END_STRING"]
   },{
     label: "STRINGLN BLOCK",
     detail: "A block of strings and enter",
@@ -131,7 +138,9 @@ c
 \`\`\`
 
 `),
-    text: "STRINGLN\n\tHello \n\tWorld!\nEND_STRINGLN"
+    text: "STRINGLN BLOCK",
+    snippet: "STRINGLN\n\t${0:text}\nEND_STRINGLN",
+    related: ["END_STRINGLN"]
 },{
   label: "DELAY",
   detail: "Difficult to see. Always in motion is the future...",
@@ -155,7 +164,8 @@ DELAY $WAIT
 \`\`\`
 
 `),
-  text: "DELAY"
+  text: "DELAY",
+  snippet: "DELAY ${1:500}"
 },{
   label: "INJECT_MOD",
   detail: "Standalone Modifier Keys",
@@ -170,9 +180,10 @@ INJECT_MOD WINDOWS
 \`\`\`
 
 `),
-  text: "INJECT_MOD"
+  text: "INJECT_MOD",
+  snippet: "INJECT_MOD ${1|WINDOWS,GUI,CONTROL,CTRL,SHIFT,ALT,COMMAND|}"
 },{
-  label: "HOLDING KEYS",
+  label: "HOLD",
   detail: "Standalone Modifier Keys",
   doc: new vscode.MarkdownString(`
 # HOLDING KEYS
@@ -197,7 +208,9 @@ REM when using a modifier key without a key combination.
 \`\`\`
 
 `),
-  text: "HOLD ...\nDELAY 500 \nRELEASE ..."
+  text: "HOLD",
+  snippet: "HOLD ${1:key}\nDELAY ${2:2000}\nRELEASE ${1:key}",
+  related: ["RELEASE"]
 },{
   label: "JITTER",
   detail: "",
@@ -217,6 +230,21 @@ STRINGLN The quick brown fox jumps over the lazy dog
 \`\`\`
 
 `),
-  text: "$_JITTER_"
-}
+  text: ""
+},
+...["POWERSHELL", "BATCH", "BASH", "JAVASCRIPT", "PYTHON", "RUBY", "HTML"].flatMap(language =>
+    ["STRING", "STRINGLN"].map(command => ({
+        label: `${command}_${language}`,
+        detail: "Embedded language block",
+        doc: new vscode.MarkdownString(`
+# ${command}_${language}
+
+Works just like a \`${command}\` block. The language name lets PayloadStudio Pro add syntax highlighting and autocomplete for the embedded code.
+
+`),
+        text: `${command}_${language}`,
+        snippet: `${command}_${language}\n\t$0\nEND_${command}`,
+        source: "https://docs.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/keystroke-injection"
+    }))
+)
 ];

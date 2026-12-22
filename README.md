@@ -14,6 +14,7 @@ With DuckyScript Cookbook you get:
 
 - syntax highlighting for DuckyScript
 - autocomplete with inline command help
+- command documentation on hover
 - snippets for common structures and commands
 - a cookbook side panel with ready-to-insert payload recipes
 - optional bundled light and dark themes
@@ -52,7 +53,7 @@ This setting adds **syntax highlighting only**; it does not add command executio
 
 Start writing and trigger suggestions with `Ctrl+Space`.
 
-Commands, functions, and structures come with short inline explanations so you can stay in the editor instead of jumping back and forth between docs and notes.
+Hover a command to read its documentation. Commands, functions, and structures come with short inline explanations so you can stay in the editor instead of jumping back and forth between docs and notes.
 
 ### A cookbook panel for quick payload building
 

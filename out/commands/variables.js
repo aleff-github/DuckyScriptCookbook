@@ -17,7 +17,9 @@ VAR $BLINK_TIME = 1000
 \`\`\`
 
 `),
-        text: "VAR"
+        text: "VAR",
+        snippet: "VAR \\$${1:NAME} = ${2:0}",
+        related: ["TRUE", "FALSE"]
     }
 ];
 //# sourceMappingURL=variables.js.map

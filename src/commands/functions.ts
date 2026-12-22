@@ -29,7 +29,9 @@ STRING World!
 \`\`\`
 
 `),
-    text: "FUNCTION ...()\n\tREM Hello World!\nEND_FUNCTION"
+    text: "FUNCTION",
+    snippet: "FUNCTION ${1:NAME}()\n\t$0\nEND_FUNCTION",
+    related: ["END_FUNCTION"]
 },{
     label: "RETURN",
     detail: "",
@@ -53,6 +55,7 @@ END_IF
 \`\`\`
 
 `),
-    text: "RETURN ..."
+    text: "RETURN",
+    snippet: "RETURN ${1:TRUE}"
 }
 ];

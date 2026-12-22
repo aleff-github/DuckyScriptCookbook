@@ -18,7 +18,7 @@ Conditional statements, loops and functions allow for dynamic execution.
 `),
         text: ""
     }, {
-        label: "CONDITIONAL-STATEMENTS.IF",
+        label: "IF",
         detail: "",
         doc: new vscode.MarkdownString(`
 # IF
@@ -34,9 +34,11 @@ END_IF
 \`\`\`
 
 `),
-        text: "IF ( ) THEN"
+        text: "IF",
+        snippet: "IF ( ${1:condition} ) THEN\n\t$0\nEND_IF",
+        related: ["THEN", "END_IF"]
     }, {
-        label: "CONDITIONAL-STATEMENTS.ELSE",
+        label: "ELSE IF",
         detail: "",
         doc: new vscode.MarkdownString(`
 # ELSE
@@ -52,7 +54,9 @@ END_IF
 \`\`\`
 
 `),
-        text: "ELSE IF ( ) THEN"
+        text: "ELSE IF",
+        snippet: "ELSE IF ( ${1:condition} ) THEN\n\t$0",
+        related: ["ELSE"]
     }
 ];
 //# sourceMappingURL=conditional_statements.js.map

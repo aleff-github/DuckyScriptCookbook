@@ -55,7 +55,8 @@ Lock keys toggle the lock state (on or off) and typically change the interpretat
 \`SCROLLOCK\`\`\`
 
 `),
-        text: "SCROLLOCK"
+        text: "SCROLLOCK",
+        related: ["SCROLLLOCK"]
     }, {
         label: "LOCK.WAIT-FOR-COMMANDS",
         detail: "",

@@ -24,7 +24,9 @@ END_WHILE
 \`\`\`
 
 `),
-        text: "WHILE ( )\n\tREM Hello World!\nEND_WHILE"
+        text: "WHILE",
+        snippet: "WHILE ( ${1:condition} )\n\t$0\nEND_WHILE",
+        related: ["END_WHILE"]
     }
 ];
 //# sourceMappingURL=loops.js.map

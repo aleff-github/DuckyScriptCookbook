@@ -5,11 +5,24 @@
 ### Added
 - Configurable syntax highlighting for firmware-specific DuckyScript commands through `duckyscript.customCommands` in VS Code/VSCodium settings.
 - Setup instructions and a `settings.json` example for custom command highlighting.
+- Command documentation on hover.
+- Autocomplete, documentation and highlighting for conditional compilation, extensions, storage activity, random keystrokes, `EXFIL`, `INJECT_VAR` and embedded language blocks.
+- Autocomplete and documentation for USB Army Knife commands, plus highlighting for the missing ones.
+
+### Changed
+- Autocomplete lists plain command names (`LED_R` instead of `LED.LED_R`) and inserts snippets with placeholders.
+- Autocomplete no longer appears inside comments and typed text, and no longer lists entries that insert nothing.
+- Removed unused fonts, libraries and images from the published package.
 
 ### Fixed
 - Correctly register and map semantic tokens for custom commands across editor themes.
 - Enable semantic highlighting in the bundled light and dark themes.
 - Handle indented and prefix-sharing command names, configuration changes, and cancellation.
+- `IF` completion now includes `END_IF`, and `ATTACKMODE` is no longer listed with an empty name.
+- `PAUSE`, `BREAK`, `MENU` and `APP` are completed as separate keys.
+- Completing an internal variable no longer duplicates the leading `$`.
+- Highlight `ENABLE_BUTTON` and `DISABLE_BUTTON`.
+- The `RANDOM_CHAR` documentation example now stops after 42 characters.
 
 All notable changes to this project will be documented in this file.
 
