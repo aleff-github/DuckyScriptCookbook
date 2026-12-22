@@ -115,7 +115,7 @@ jobs:
           unzip -Z1 "$VSIX" > /tmp/ducky-vsix-files.txt
           grep -Fxq 'extension/out/extension.js' /tmp/ducky-vsix-files.txt
           grep -Fxq 'extension/package.json' /tmp/ducky-vsix-files.txt
-          grep -Fxq 'extension/README.md' /tmp/ducky-vsix-files.txt
+          grep -Fxq 'extension/readme.md' /tmp/ducky-vsix-files.txt
           unzip -p "$VSIX" extension/package.json | node -e '
             let s="";process.stdin.on("data",x=>s+=x).on("end",()=>{
               const pkg=JSON.parse(s);if(pkg.version!==process.env.INPUT_VERSION)process.exit(1);
